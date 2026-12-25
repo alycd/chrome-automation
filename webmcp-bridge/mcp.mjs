@@ -14,6 +14,10 @@ const send = m => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...m }) 
 const api = async (path, body) => (await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: { 'X-Bridge': '1' }, body: body && JSON.stringify(body) })).json();
 const up = () => api('/tools').then(() => true, () => false);
 
+// Tools only exist once a tab has connected, so tell the model what to ask for when they're missing.
+const INSTRUCTIONS = 'These tools run inside the user\'s own browser. airbnb_* tools need an open airbnb.ca or airbnb.com tab and linkedin_* tools an open linkedin.com tab, each with its Tampermonkey script enabled. ' +
+  'If a tool you need is missing, or a call says no browser is connected, ask the user to open (or reload) that site, then retry.';
+
 async function ensureDaemon() {
   if (await up()) return;
   const out = openSync(LOG, 'a');
@@ -25,7 +29,7 @@ async function ensureDaemon() {
 async function handle({ id, method, params }) {
   switch (method) {
     case 'initialize':
-      return { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: { listChanged: true } }, serverInfo: { name: 'webmcp', version: '0.2' } };
+      return { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: { listChanged: true } }, serverInfo: { name: 'webmcp', version: '0.2' }, instructions: INSTRUCTIONS };
     case 'tools/list': {
       await ensureDaemon();
       let r = await api('/tools');

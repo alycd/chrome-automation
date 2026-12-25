@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "linkedin-jobs": {
+    "webmcp": {
       "type": "stdio",
       "command": "node",
       "args": [
