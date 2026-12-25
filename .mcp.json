@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "webmcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "webmcp-bridge/mcp.mjs"
+      ],
+      "env": {}
+    }
+  }
+}
