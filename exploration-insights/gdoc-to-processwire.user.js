@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google Doc to ProcessWire
-// @version      1.4
-// @description  Copy a Google Doc, with its images, into a ProcessWire page's Body field. Never saves or publishes.
+// @version      1.5
+// @description  Copy a Google Doc, with its images, into a ProcessWire page's Body field. It never saves or publishes.
 // @match        https://docs.google.com/document/d/*
 // @match        http://localhost:8080/processwire/page/edit/*
 // @match        https://explorationinsights.com/admin/page/edit/*
