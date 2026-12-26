@@ -15,7 +15,7 @@ const api = async (path, body) => (await fetch(BASE + path, { method: body ? 'PO
 const up = () => api('/tools').then(() => true, () => false);
 
 // Tools only exist once a tab has connected, so tell the model what to ask for when they're missing.
-const INSTRUCTIONS = 'These tools run inside the user\'s own browser. airbnb_* tools need an open airbnb.ca or airbnb.com tab and linkedin_* tools an open linkedin.com tab, each with its Tampermonkey script enabled. ' +
+const INSTRUCTIONS = 'These tools run inside the user\'s own browser. airbnb_* tools need an open airbnb.ca or airbnb.com tab, vrbo_* tools a vrbo.com tab and linkedin_* tools an open linkedin.com tab, each with its Tampermonkey script enabled. ' +
   'If a tool you need is missing, or a call says no browser is connected, ask the user to open (or reload) that site, then retry.';
 
 async function ensureDaemon() {
